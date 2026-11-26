@@ -1,0 +1,691 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fff0f5">
+<title>Anisa's Little Pink World</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@600;700&family=Sacramento&display=swap');
+
+:root {
+  --pink:#fff0f5;
+  --blush:#ffd1dc;
+  --rose:#ff8fab;
+  --deep:#fb6f92;
+  --ink:#5c3a47;
+  --muted:#896b76;
+  --line:#f2d8e1;
+}
+
+* { box-sizing:border-box; }
+
+body {
+  margin:0;
+  background:
+    radial-gradient(circle at 10% 15%,#ffe0e9,transparent 30%),
+    radial-gradient(circle at 90% 80%,#ffe6ee,transparent 25%),
+    #fff9fb;
+  color:var(--ink);
+  font-family:'DM Sans',sans-serif;
+  min-height:100vh;
+}
+
+header {
+  position:sticky;
+  top:0;
+  z-index:5;
+  background:#fff9fbef;
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+  padding:14px 5%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.brand {
+  font:700 20px 'Playfair Display';
+}
+
+.brand span { color:var(--deep); }
+
+button {
+  font:inherit;
+  cursor:pointer;
+}
+
+.small,.nav {
+  border:1px solid var(--line);
+  border-radius:99px;
+  padding:10px 16px;
+  background:white;
+  color:var(--ink);
+}
+
+.small:hover,.nav:hover {
+  background:var(--pink);
+}
+
+.progress {
+  height:4px;
+  background:#f7e4ea;
+}
+
+.bar {
+  height:4px;
+  width:4%;
+  background:linear-gradient(90deg,var(--rose),var(--deep));
+  transition:.3s;
+}
+
+main {
+  max-width:980px;
+  margin:38px auto;
+  padding:0 18px;
+}
+
+.page {
+  display:none;
+  animation:fade .45s ease;
+}
+
+.page.active { display:block; }
+
+@keyframes fade {
+  from { opacity:0;transform:translateY(12px); }
+  to { opacity:1;transform:none; }
+}
+
+.sheet {
+  background:#ffffffdf;
+  border:1px solid var(--line);
+  border-radius:28px;
+  padding:clamp(25px,5vw,55px);
+  box-shadow:0 18px 55px #a64c6d18;
+  position:relative;
+}
+
+.sheet:after {
+  content:"";
+  position:absolute;
+  inset:10px;
+  border:1px dashed #efc8d5;
+  border-radius:20px;
+  pointer-events:none;
+}
+
+.inside {
+  position:relative;
+  z-index:1;
+}
+
+.tag {
+  display:inline-block;
+  background:var(--pink);
+  border:1px solid var(--line);
+  border-radius:30px;
+  padding:8px 13px;
+  color:#a65d76;
+  font-size:11px;
+  font-weight:bold;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+}
+
+.script {
+  font:42px Sacramento;
+  color:var(--deep);
+  margin:14px 0 0;
+}
+
+.title {
+  font:700 clamp(32px,5vw,52px)/1.13 'Playfair Display';
+  margin:5px 0 16px;
+}
+
+.lead {
+  font-size:16px;
+  line-height:1.9;
+  color:var(--muted);
+  max-width:720px;
+}
+
+.center { text-align:center; }
+.center .lead { margin:0 auto; }
+
+.hero {
+  display:grid;
+  grid-template-columns:1fr .85fr;
+  gap:30px;
+  align-items:center;
+}
+
+.photo {
+  background:white;
+  padding:12px 12px 42px;
+  box-shadow:0 15px 35px #63334525;
+  transform:rotate(2deg);
+  max-width:340px;
+  margin:auto;
+}
+
+.photo img {
+  width:100%;
+  height:410px;
+  object-fit:cover;
+  object-position:center 30%;
+  display:block;
+}
+
+.photo figcaption {
+  text-align:center;
+  font:27px Sacramento;
+  color:#b86a83;
+  padding-top:10px;
+}
+
+.chips {
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-top:18px;
+}
+
+.chip {
+  background:#fff1f5;
+  border:1px solid var(--line);
+  border-radius:30px;
+  padding:8px 12px;
+  color:#a05c74;
+  font-size:12px;
+}
+
+.cards {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:13px;
+  margin-top:24px;
+}
+
+.card {
+  padding:18px;
+  border:1px solid var(--line);
+  border-radius:17px;
+  background:#fffafd;
+}
+
+.card small {
+  display:block;
+  color:#b17a8b;
+  font-size:10px;
+  font-weight:bold;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  margin-bottom:7px;
+}
+
+.card strong {
+  font:20px 'Playfair Display';
+}
+
+.card p {
+  color:var(--muted);
+  font-size:14px;
+  line-height:1.7;
+  margin:7px 0 0;
+}
+
+.quote {
+  margin:16px 0;
+  padding:24px;
+  border-radius:20px;
+  background:linear-gradient(135deg,#fff1f5,#ffe2eb);
+  border:1px solid #f2d0dc;
+  text-align:center;
+  font:24px/1.5 'Playfair Display';
+}
+
+.quote small {
+  display:block;
+  font:700 10px 'DM Sans';
+  letter-spacing:.13em;
+  color:#b16c82;
+  text-transform:uppercase;
+  margin-top:12px;
+}
+
+.items {
+  display:grid;
+  gap:11px;
+  margin-top:22px;
+}
+
+.item {
+  padding:15px 17px;
+  background:#fffafd;
+  border:1px solid var(--line);
+  border-radius:16px;
+  line-height:1.75;
+}
+
+.item b {
+  color:var(--deep);
+  margin-right:10px;
+}
+
+.timeline {
+  border-left:2px solid #f2c4d3;
+  padding-left:23px;
+  margin:25px 0 0 9px;
+}
+
+.event {
+  margin-bottom:24px;
+  position:relative;
+}
+
+.event:before {
+  content:"";
+  position:absolute;
+  left:-30px;
+  top:5px;
+  width:12px;
+  height:12px;
+  border-radius:50%;
+  background:var(--deep);
+  box-shadow:0 0 0 5px #ffe8ef;
+}
+
+.event h3 {
+  font:21px 'Playfair Display';
+  margin:0 0 5px;
+}
+
+.event p {
+  color:var(--muted);
+  line-height:1.7;
+  margin:0;
+}
+
+.gallery {
+  display:grid;
+  grid-template-columns:minmax(0,390px) 1fr;
+  gap:30px;
+  align-items:center;
+  margin-top:22px;
+}
+
+.polaroid {
+  background:white;
+  padding:12px 12px 45px;
+  box-shadow:0 15px 35px #63334525;
+  transform:rotate(-2deg);
+  cursor:zoom-in;
+}
+
+.polaroid img {
+  width:100%;
+  max-height:550px;
+  object-fit:cover;
+  object-position:center 30%;
+  display:block;
+}
+
+.polaroid figcaption {
+  text-align:center;
+  font:27px Sacramento;
+  color:#b86a83;
+  padding-top:10px;
+}
+
+.note,.letter {
+  background:#fff4f7;
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:23px;
+  color:#80616d;
+  line-height:1.9;
+}
+
+.letter {
+  max-width:680px;
+  margin:22px auto;
+  background:#fffafd;
+}
+
+.sign {
+  font:32px Sacramento;
+  color:var(--deep);
+  text-align:right;
+  margin-top:16px;
+}
+
+.menu {
+  display:none;
+  margin-top:18px;
+}
+
+.menu-grid {
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:7px;
+}
+
+.menu-grid button {
+  border:1px solid var(--line);
+  background:#fffafd;
+  border-radius:11px;
+  padding:9px 4px;
+  color:#906779;
+  font-size:11px;
+}
+
+.menu-grid button.current,
+.menu-grid button:hover {
+  background:var(--deep);
+  color:white;
+}
+
+.navigation {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  margin-top:22px;
+}
+
+.nav.primary {
+  background:var(--deep);
+  border-color:var(--deep);
+  color:white;
+}
+
+.nav:disabled {
+  opacity:.35;
+  cursor:default;
+}
+
+.count {
+  font-size:11px;
+  letter-spacing:.12em;
+  font-weight:bold;
+  color:#b17a8b;
+}
+
+.foot {
+  text-align:center;
+  color:#b18a97;
+  font-size:12px;
+  padding:25px;
+}
+
+.modal {
+  display:none;
+  position:fixed;
+  inset:0;
+  background:#24151dcc;
+  z-index:10;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+}
+
+.modal.open { display:flex; }
+
+.modal img {
+  max-width:92vw;
+  max-height:88vh;
+  border:8px solid white;
+}
+
+.modal button {
+  position:absolute;
+  right:22px;
+  top:18px;
+  border:0;
+  border-radius:50%;
+  background:white;
+  width:40px;
+  height:40px;
+  font-size:23px;
+}
+
+@media(max-width:700px) {
+  header { padding:12px 15px; }
+  .brand { font-size:16px; }
+  main { margin:20px auto;padding:0 12px; }
+  .sheet { padding:27px 21px; }
+  .hero,.gallery { grid-template-columns:1fr; }
+  .hero-copy { text-align:center; }
+  .hero-copy .chips { justify-content:center; }
+  .photo { max-width:280px; }
+  .photo img { height:340px; }
+  .cards { grid-template-columns:1fr; }
+  .menu-grid { grid-template-columns:repeat(3,1fr); }
+  .nav { padding:10px 13px;font-size:13px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">anisa's <span>little world ♡</span></div>
+  <div>
+    <button class="small" onclick="toggleMenu()">☷ All pages</button>
+    <button class="small" onclick="go(0)">⌂ Home</button>
+  </div>
+</header>
+
+<div class="progress">
+  <div class="bar" id="bar"></div>
+</div>
+
+<main>
+  <div id="pages"></div>
+
+  <div class="sheet menu" id="menu">
+    <div class="inside">
+      <h3 style="font-family:'Playfair Display'">Choose a page ♡</h3>
+      <div class="menu-grid" id="menuGrid"></div>
+    </div>
+  </div>
+
+  <div class="navigation">
+    <button class="nav" id="prev" onclick="go(index-1)">← Previous</button>
+    <span class="count" id="count">01 / 25</span>
+    <button class="nav primary" id="next" onclick="go(index+1)">Next page →</button>
+  </div>
+
+  <div class="foot">made with ♡ by Anisa Xanzany · a little pink world</div>
+</main>
+
+<div class="modal" id="modal" onclick="this.classList.remove('open')">
+  <button>×</button>
+  <img src="images/anisa-photo.jpg" alt="Anisa enlarged photo">
+</div>
+
+<script>
+const data=[
+["Welcome to My World","a tiny corner of the internet","A digital diary filled with little stories, sweet memories, dreams, and reminders to enjoy every chapter of life. Take your time and make yourself at home.","hero"],
+
+["About Anisa","a little introduction","Hi! I'm Anisa Xanzany. This is my small space to collect the things I love, lessons I learn, and dreams I want to grow. Every day is another chance to become a little more myself."],
+
+["My Biodata","the girl behind the diary","A few simple details that make this page feel like mine.", [["Full name","Anisa Xanzany"],["Birthday","30 September"],["City","Jakarta"],["Current chapter","Student life"]]],
+
+["My Personality","my kind of magic","I am a work in progress, and that's something beautiful. I want to keep the parts of me that are kind, curious, and brave enough to try again.",["Thoughtful — I appreciate small gestures and meaningful moments.","Creative — I enjoy making things and adding my own little touch.","A dreamer — I like imagining the future while enjoying today.","Still learning — I don't need to have everything figured out right now."]],
+
+["My Little Dreams","somewhere in my heart","I dream of a future that feels peaceful, meaningful, and full of things I can be proud of. Not a perfect life—just a life that feels true to me.",["Keep learning and discovering new things.","Make my family proud through my own efforts.","Visit new places and collect beautiful memories.","Build a peaceful life with room to grow."]],
+
+["My Education","one lesson at a time","Every school has been a chapter filled with lessons, new people, and experiences that helped shape me.","timeline"],
+
+["My Hobbies","my happy little activities","One hobby I really enjoy is baking cakes. There's something lovely about turning simple ingredients into something sweet and sharing it with people.",[["Favourite hobby","Baking cakes","Mixing, decorating, and enjoying the creative process."],["The feeling","Making something","A little patience can turn into a sweet result."]]],
+
+["My Favorite Things","things that make me smile","Soft pink details, sweet creations, music moments, and little memories make ordinary days feel special.",["🎀 Soft pink details and pretty decorations.","🧁 Baking cakes and making sweet creations.","🎶 Music that matches the mood.","🌷 Simple memories worth keeping."]],
+
+["My Favorite Music","press play on a memory","One of my favourite songs is “Heaven” by Bryan Adams. Music can hold a mood, a memory, or a feeling that is hard to explain.",["A favourite song can make an ordinary day feel meaningful.","Music is a little soundtrack for life's chapters.","Optional audio: add your own permitted heaven.mp3 file beside index.html."]],
+
+["My Daily Life","little rhythms","Not every day has to be extraordinary. Some days are made of school, small responsibilities, favourite songs, rest, and little moments that make me grateful.",["Morning — take a breath and welcome a new day.","Daytime — learn and try my best.","Evening — make time for hobbies and people I care about.","Night — rest and let tomorrow be tomorrow."]],
+
+["My Happiness","happiness lives in details","Happiness doesn't always arrive as a huge event. Sometimes it's a delicious cake, a favourite song, a kind message, a peaceful evening, or laughing until my cheeks hurt."],
+
+["My Healing Era","taking care of my heart","Growing means giving myself patience, taking breaks when I need them, and asking for support when things feel heavy.",["Allow myself to feel without judging every emotion.","Spend time with people who make me feel safe and respected.","Remember that progress can be quiet and gradual.","Celebrate small steps instead of demanding perfection."]],
+
+["A New Chapter","choosing my own peace","Every ending can teach me something, and every new chapter gives me space to discover who I am becoming. I can remember the past without letting it decide my whole future."],
+
+["Self Love Letter","dear Anisa","Thank you for making it through every ordinary and difficult day. You don't have to compare your timeline with anyone else's. You are allowed to learn slowly, change your mind, make mistakes, and begin again. Keep being curious. Keep creating. Keep noticing the good things around you. You deserve the same kindness you so easily give to other people.","letter"],
+
+["Dear Future Me","when you read this someday","I hope you are still making time for the things that make you feel alive. I hope you have found new places, learned new skills, and met people who encourage you to be yourself. If life looks different from what we imagined, that's okay. I hope you are proud of how far you've come.","letter"],
+
+["My Motivation","keep going softly","I don't need to be the best today. I just need to keep learning.",["“Consistency can be gentle. Rest is part of the journey.”","“I am allowed to be a beginner.”","“Small steps still count.”"]],
+
+["10 Things About Me","ten tiny details","A few fun facts to make this diary feel personal.",["My name is Anisa Xanzany.","My birthday is on 30 September.","I enjoy baking cakes.","My favourite song is “Heaven” by Bryan Adams.","I like soft pink aesthetics.","I am still discovering new things I enjoy.","I believe small memories matter.","I want to keep learning.","I have dreams for my future.","This website is one of my creative projects."]],
+
+["My Dream Life","a future that feels like me","I imagine a life with meaningful work, peaceful mornings, good health, supportive people, new experiences, and enough time to enjoy the little things. I hope I can build it step by step, with patience and courage."],
+
+["My Bucket List","one day, maybe","Little experiences I hope to enjoy along the way.",["Learn a new baking recipe and decorate a cake beautifully.","Visit a place I've never been before.","Make a scrapbook filled with favourite memories.","Try a creative hobby I've never explored.","Celebrate a personal achievement, big or small.","Keep a journal for one whole year."]],
+
+["Little Memories","freeze this little moment","A photo from 24 November 2026. A simple moment worth keeping in this tiny digital diary. Click the photo to see it bigger.","gallery"],
+
+["My Favorite Quotes","little notes for the soul","Words I want to keep close.",["“You are allowed to grow at your own pace.”","“Bloom where you are, with what you have.”","“Softness is not weakness; kindness takes courage.”","“Make room for joy in ordinary days.”"]],
+
+["Things I Learned","still learning, always","Lessons I want to carry into the next chapter.",["I don't have to know every answer right away.","It's okay to ask questions and accept help.","My worth is not measured by grades or comparisons.","Taking a break can help me return with a clearer mind.","Kindness matters, including kindness toward myself."]],
+
+["My Gratitude Journal","today, I appreciate","I am grateful for another chance to learn, for people who care, for moments of laughter, for creativity, and for the small comforts that make a day feel warmer."],
+
+["A Message for You","if you found your way here","Thank you for visiting my little corner of the internet. Your life doesn't need to look like anyone else's to be meaningful. Take your time. Be kind to yourself. Keep learning what makes you happy, and don't forget to celebrate the small wins along the way.","letter"],
+
+["Thank You for Visiting","until the next little story","You've reached the end of my 25-page diary. Thank you for spending a little time here and getting to know some pieces of my world. This is not the end of the story. It's just the end of this little chapter."],
+
+["A Little Promise","I will keep blooming","I promise to keep making space for curiosity, creativity, rest, and joy. I will let myself change, learn, and become someone I feel proud to be—not all at once, but one little step at a time."]
+];
+
+const titles=data.map(x=>x[0]);
+let index=0;
+
+function content(d,i){
+  let [title,sub,desc,extra]=d;
+  let out=`<span class="tag">${String(i+1).padStart(2,'0')} · my digital diary</span>
+  <p class="script">${sub}</p>
+  <h1 class="title">${title}</h1>
+  <p class="lead">${desc}</p>`;
+
+  if(i===0)
+    return `<div class="hero">
+      <div class="hero-copy">${out}
+        <div class="chips">
+          <span class="chip">✿ soft heart</span>
+          <span class="chip">☁ dreamer</span>
+          <span class="chip">♡ growing gently</span>
+        </div>
+        <p style="color:#b0788a;font-size:13px;margin-top:25px">25 little pages, made for myself ♡</p>
+      </div>
+      <figure class="photo">
+        <img src="images/anisa-photo.jpg" alt="Anisa">
+        <figcaption>hello, it's me ♡</figcaption>
+      </figure>
+    </div>`;
+
+  if(i===5)
+    return out+`<div class="timeline">
+      <div class="event">
+        <h3>Senior High School · SMAN 10 Depok</h3>
+        <p>My current school chapter—full of new knowledge, goals, and memories in the making.</p>
+      </div>
+      <div class="event">
+        <h3>Junior High School · Wirajaya Medan</h3>
+        <p>2024 · A chapter of learning, friendship, and growing up.</p>
+      </div>
+      <div class="event">
+        <h3>Elementary School · SDN Curug 03</h3>
+        <p>2021 · Where many of my first school memories began.</p>
+      </div>
+    </div>
+    <p style="font-size:12px;color:#a27c89">Years are shown only where provided.</p>`;
+
+  if(i===18)
+    return out+`<div class="gallery">
+      <figure class="polaroid" onclick="document.getElementById('modal').classList.add('open')">
+        <img src="images/anisa-photo.jpg" alt="Anisa standing outdoors at night">
+        <figcaption>one lovely moment ♡</figcaption>
+      </figure>
+      <div class="note">
+        <strong style="font:22px 'Playfair Display'">A page just for me</strong>
+        <p>This photo is a little snapshot from 24 November 2026. A simple moment worth keeping in this tiny digital diary.</p>
+        <p>Click the photo to see it bigger. More photos can be added whenever you want.</p>
+        <span style="color:#c17b91">♡ captured memories, kept gently</span>
+      </div>
+    </div>`;
+
+  if(extra==="letter")
+    return out+`<div class="letter">${desc}<div class="sign">with kindness, Anisa ♡</div></div>`;
+
+  if(Array.isArray(extra)&&extra.length&&Array.isArray(extra[0]))
+    return out+`<div class="cards">${extra.map(x=>`
+      <div class="card">
+        <small>${x[0]}</small>
+        <strong>${x[1]}</strong>
+        <p>${x[2]||""}</p>
+      </div>`).join("")}</div>`;
+
+  if(Array.isArray(extra))
+    return out+`<div class="items">${extra.map((x,j)=>`
+      <div class="item"><b>${["♡","✿","✧","☁","🌷"][j%5]}</b>${x}</div>
+    `).join("")}</div>`;
+
+  return out+`<div class="quote">
+    ${i===8?"Music is a little soundtrack for life's chapters.":"“Small steps still move you toward beautiful places.”"}
+    <small>a reminder to myself ♡</small>
+  </div>`;
+}
+
+document.getElementById('pages').innerHTML=data.map((d,i)=>`
+  <section class="page">
+    <div class="sheet">
+      <div class="inside">${content(d,i)}</div>
+    </div>
+  </section>
+`).join("");
+
+document.getElementById('menuGrid').innerHTML=titles.map((t,i)=>`
+  <button onclick="go(${i})">${String(i+1).padStart(2,'0')} · ${t}</button>
+`).join("");
+
+const pages=[...document.querySelectorAll('.page')];
+
+function go(n){
+  index=Math.max(0,Math.min(24,n));
+
+  pages.forEach((p,i)=>p.classList.toggle('active',i===index));
+
+  document.getElementById('count').textContent=
+    String(index+1).padStart(2,'0')+' / 25';
+
+  document.getElementById('bar').style.width=
+    ((index+1)/25*100)+'%';
+
+  document.getElementById('prev').disabled=index===0;
+  document.getElementById('next').disabled=index===24;
+
+  document.querySelectorAll('#menuGrid button').forEach((b,i)=>
+    b.classList.toggle('current',i===index)
+  );
+
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function toggleMenu(){
+  let m=document.getElementById('menu');
+  m.style.display=m.style.display==='block'?'none':'block';
+
+  if(m.style.display==='block'){
+    m.scrollIntoView({behavior:'smooth',block:'center'});
+  }
+}
+
+go(0);
+</script>
+</body>
+</html>
