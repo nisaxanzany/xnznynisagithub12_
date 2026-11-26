@@ -1,0 +1,707 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anisa Xanzany ♡</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+--soft:#FFF0F5;
+--blush:#FFD1DC;
+--rose:#FF8FAB;
+--deep:#FB6F92;
+--ink:#5C3A47;
+--muted:#9B7885;
+}
+
+* {
+margin:0;
+padding:0;
+box-sizing:border-box;
+scroll-behavior:smooth;
+}
+
+body {
+font-family:'DM Sans',sans-serif;
+background:#fffafc;
+color:var(--ink);
+overflow-x:hidden;
+}
+
+.navbar {
+position:sticky;
+top:0;
+z-index:100;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:18px 8%;
+background:#fff0f5d9;
+backdrop-filter:blur(18px);
+border-bottom:1px solid white;
+}
+
+.logo {
+font-family:'Playfair Display',serif;
+font-size:28px;
+font-weight:bold;
+color:var(--ink);
+text-decoration:none;
+}
+
+.logo span {color:var(--deep);}
+
+.nav-links {
+display:flex;
+gap:25px;
+}
+
+.nav-links a {
+text-decoration:none;
+color:var(--ink);
+font-size:13px;
+transition:.3s;
+}
+
+.nav-links a:hover {color:var(--deep);}
+
+.menu-toggle {
+display:none;
+background:none;
+border:none;
+font-size:24px;
+color:var(--ink);
+}
+
+.hero {
+min-height:620px;
+padding:90px 8%;
+display:grid;
+grid-template-columns:1fr 1fr;
+align-items:center;
+gap:40px;
+background:linear-gradient(135deg,#fff0f5,#ffd1dc);
+}
+
+.badge {
+background:white;
+padding:12px 18px;
+border-radius:30px;
+color:var(--deep);
+font-size:12px;
+}
+
+.hero h1 {
+font-family:'Playfair Display',serif;
+font-size:clamp(50px,7vw,85px);
+line-height:1.1;
+margin:30px 0 20px;
+}
+
+.hero h1 i {color:var(--deep);}
+
+.hero p {
+color:var(--muted);
+line-height:1.9;
+margin-bottom:25px;
+max-width:420px;
+}
+
+.button {
+display:inline-block;
+padding:15px 25px;
+border-radius:40px;
+background:linear-gradient(120deg,var(--rose),var(--deep));
+color:white;
+text-decoration:none;
+font-weight:bold;
+box-shadow:0 10px 25px #fb6f9240;
+transition:.3s;
+}
+
+.button:hover {
+transform:translateY(-5px);
+box-shadow:0 15px 30px #fb6f9260;
+}
+
+.hero-art {
+height:400px;
+display:flex;
+align-items:center;
+justify-content:center;
+position:relative;
+border-radius:50%;
+background:linear-gradient(145deg,#ffe6ed,#ffb6c8);
+}
+
+.flower {
+font-size:220px;
+color:var(--deep);
+animation:float 5s infinite ease-in-out;
+}
+
+.heart {
+position:absolute;
+top:15%;
+right:20%;
+font-size:70px;
+color:white;
+}
+
+.art-note {
+position:absolute;
+bottom:12%;
+left:12%;
+background:#ffffffbb;
+padding:15px;
+border-radius:15px;
+font-family:'Playfair Display',serif;
+font-style:italic;
+}
+
+section {padding:90px 8%;}
+
+.heading {margin-bottom:40px;}
+
+.eyebrow {
+color:var(--deep);
+font-size:11px;
+letter-spacing:3px;
+font-weight:bold;
+}
+
+.heading h2 {
+font-family:'Playfair Display',serif;
+font-size:42px;
+margin:15px 0;
+}
+
+.heading h2 span {color:var(--deep);}
+
+.heading p {color:var(--muted);}
+
+.about-grid {
+display:grid;
+grid-template-columns:.8fr 1.2fr;
+gap:25px;
+}
+
+.profile {
+padding:35px;
+border-radius:25px;
+background:linear-gradient(145deg,#ffe4ec,#fff0f5);
+box-shadow:0 15px 40px #b15b791c;
+}
+
+.profile-mark {
+width:75px;
+height:75px;
+display:grid;
+place-items:center;
+background:white;
+border-radius:25px;
+font-size:32px;
+color:var(--deep);
+margin-bottom:25px;
+}
+
+.profile h3 {
+font-family:'Playfair Display',serif;
+font-size:28px;
+margin:12px 0;
+}
+
+.profile p {
+color:var(--muted);
+line-height:1.8;
+}
+
+.tags {
+display:flex;
+gap:10px;
+margin-top:25px;
+flex-wrap:wrap;
+}
+
+.tags span {
+background:white;
+padding:10px;
+border-radius:20px;
+font-size:12px;
+}
+
+.info-grid {
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:15px;
+}
+
+.info-card {
+padding:23px;
+background:white;
+border:1px solid #f9dce5;
+border-radius:20px;
+transition:.3s;
+}
+
+.info-card:hover {
+transform:translateY(-5px);
+box-shadow:0 15px 30px #b15b791c;
+}
+
+.info-card small {
+display:block;
+color:var(--rose);
+font-size:10px;
+letter-spacing:2px;
+margin-bottom:12px;
+}
+
+.info-card strong {font-size:14px;}
+
+.quote-section {
+background:linear-gradient(135deg,#fff0f5,#ffe1e9);
+}
+
+.center {text-align:center;}
+
+.quote-grid {
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:18px;
+}
+
+.quote-card {
+background:#ffffffc9;
+padding:25px;
+min-height:230px;
+border-radius:22px;
+display:flex;
+flex-direction:column;
+justify-content:space-between;
+transition:.3s;
+}
+
+.quote-card:hover {
+transform:translateY(-7px);
+box-shadow:0 15px 35px #b15b7920;
+}
+
+.quote-card span {color:var(--deep);}
+
+.quote-card h3 {
+font-family:'Playfair Display',serif;
+font-size:21px;
+line-height:1.5;
+}
+
+.quote-card small {
+color:var(--rose);
+letter-spacing:2px;
+}
+
+.table-wrap {
+overflow-x:auto;
+border-radius:20px;
+box-shadow:0 15px 35px #b15b791c;
+}
+
+table {
+width:100%;
+border-collapse:collapse;
+background:white;
+text-align:left;
+min-width:550px;
+}
+
+th {
+background:var(--blush);
+padding:20px;
+}
+
+td {
+padding:20px;
+border-bottom:1px solid #f8e5eb;
+}
+
+tbody tr:hover {background:#fff7fa;}
+
+.contact-card {
+padding:65px;
+border-radius:30px;
+color:white;
+background:linear-gradient(120deg,var(--rose),var(--deep));
+}
+
+.contact-card h2 {
+font-family:'Playfair Display',serif;
+font-size:55px;
+margin:20px 0;
+}
+
+.contact-card p {
+line-height:1.8;
+margin-bottom:25px;
+max-width:400px;
+}
+
+.button-white {
+background:white;
+color:var(--deep);
+}
+
+footer {
+padding:30px 8%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+background:var(--soft);
+flex-wrap:wrap;
+gap:15px;
+}
+
+footer p,footer small {
+color:var(--muted);
+font-size:13px;
+}
+
+.music-player {
+position:fixed;
+bottom:25px;
+right:25px;
+z-index:200;
+border:none;
+border-radius:40px;
+background:linear-gradient(120deg,var(--rose),var(--deep));
+color:white;
+padding:10px 18px 10px 10px;
+display:flex;
+align-items:center;
+gap:12px;
+cursor:pointer;
+box-shadow:0 10px 25px #b15b7950;
+}
+
+.disc {
+width:38px;
+height:38px;
+border-radius:50%;
+display:grid;
+place-items:center;
+background:white;
+color:var(--deep);
+font-size:22px;
+}
+
+.playing .disc {animation:spin 3s linear infinite;}
+
+@keyframes spin {
+to {transform:rotate(360deg);}
+}
+
+@keyframes float {
+50% {transform:translateY(-12px) rotate(4deg);}
+}
+
+@media(max-width:800px) {
+.hero {grid-template-columns:1fr;}
+.about-grid {grid-template-columns:1fr;}
+.quote-grid {grid-template-columns:1fr 1fr;}
+}
+
+@media(max-width:600px) {
+.navbar {padding:15px 6%;}
+.menu-toggle {display:block;}
+
+.nav-links {
+display:none;
+position:absolute;
+top:100%;
+left:0;
+right:0;
+background:var(--soft);
+padding:25px;
+flex-direction:column;
+}
+
+.nav-links.open {display:flex;}
+
+section {padding:70px 6%;}
+.hero {padding:70px 6%;}
+.hero-art {height:300px;}
+.flower {font-size:160px;}
+.heading h2 {font-size:34px;}
+.quote-card {padding:17px;}
+.quote-card h3 {font-size:17px;}
+.contact-card {padding:35px 25px;}
+.contact-card h2 {font-size:40px;}
+footer {flex-direction:column;text-align:center;}
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+<a href="#home" class="logo">anisa<span>.</span></a>
+
+<button class="menu-toggle" aria-label="Buka menu">☰</button>
+
+<div class="nav-links">
+<a href="#home">Home</a>
+<a href="#about">About Me</a>
+<a href="#quotes">Quotes</a>
+<a href="#education">Education</a>
+<a href="#contact">Contact</a>
+</div>
+</nav>
+
+<header id="home" class="hero">
+
+<div>
+<span class="badge">✿ New Chapter, Better Me</span>
+
+<h1>Blooming in my<br><i>own way.</i></h1>
+
+<p>
+A soft heart, a curious mind, and a life full of
+little things worth celebrating.
+</p>
+
+<a href="#about" class="button">Get to know me ↗</a>
+</div>
+
+<div class="hero-art">
+<div class="flower">✿</div>
+<div class="heart">♡</div>
+<div class="art-note">Growing<br>with grace</div>
+</div>
+
+</header>
+
+<section id="about">
+
+<div class="heading">
+<span class="eyebrow">01 — ABOUT ME</span>
+<h2>A little introduction<span>.</span></h2>
+<p>Small details that make me, me.</p>
+</div>
+
+<div class="about-grid">
+
+<div class="profile">
+<div class="profile-mark">A♡</div>
+<p>Hello, lovely people!</p>
+<h3>I'm Anisa Xanzany</h3>
+<p>
+Welcome to my little corner of the internet.
+I love learning, creating sweet things,
+and collecting happy moments.
+</p>
+
+<div class="tags">
+<span>♡ Soft soul</span>
+<span>✿ Cake lover</span>
+</div>
+</div>
+
+<div class="info-grid">
+
+<div class="info-card">
+<small>FULL NAME</small>
+<strong>Anisa Xanzany</strong>
+</div>
+
+<div class="info-card">
+<small>CLASS</small>
+<strong>XII IPA Teknik</strong>
+</div>
+
+<div class="info-card">
+<small>BIRTHPLACE & DATE</small>
+<strong>Jakarta, 30 September 2009</strong>
+</div>
+
+<div class="info-card">
+<small>HOBBY</small>
+<strong>🧁 Baking Cakes</strong>
+</div>
+
+<div class="info-card">
+<small>CURRENT VIBE</small>
+<strong>Healing, Growing & Glowing</strong>
+</div>
+
+<div class="info-card">
+<small>FAVORITE SONG</small>
+<strong>Heaven — Bryan Adams</strong>
+</div>
+
+<div class="info-card">
+<small>SCHOOL</small>
+<strong>SMAN 10 Depok</strong>
+</div>
+
+</div>
+</div>
+
+</section>
+
+<section id="quotes" class="quote-section">
+
+<div class="heading center">
+<span class="eyebrow">02 — MY HEALING ERA</span>
+<h2>Choosing joy, every day<span>.</span></h2>
+<p>A new chapter can be beautiful.</p>
+</div>
+
+<div class="quote-grid">
+
+<div class="quote-card">
+<span>01</span>
+<h3>"I am becoming someone I am proud to be."</h3>
+<small>SELF LOVE</small>
+</div>
+
+<div class="quote-card">
+<span>02</span>
+<h3>"My happiness is a journey, not a destination."</h3>
+<small>HAPPINESS</small>
+</div>
+
+<div class="quote-card">
+<span>03</span>
+<h3>"Every ending gives me room to bloom again."</h3>
+<small>NEW BEGINNINGS</small>
+</div>
+
+<div class="quote-card">
+<span>04</span>
+<h3>"I choose peace, growth, and a life that feels like sunshine."</h3>
+<small>HEALING ERA</small>
+</div>
+
+</div>
+</section>
+
+<section id="education">
+
+<div class="heading">
+<span class="eyebrow">03 — MY JOURNEY</span>
+<h2>Education<span>.</span></h2>
+<p>Every step is part of the story.</p>
+</div>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>No.</th>
+<th>Jenjang</th>
+<th>Nama Sekolah</th>
+<th>Tahun</th>
+</tr>
+</thead>
+
+<tbody>
+<tr>
+<td>01</td>
+<td>SMA</td>
+<td>SMAN 10 Depok</td>
+<td>Isi tahun</td>
+</tr>
+
+<tr>
+<td>02</td>
+<td>SMP</td>
+<td>Nama sekolah SMP</td>
+<td>Isi tahun</td>
+</tr>
+
+<tr>
+<td>03</td>
+<td>SD</td>
+<td>Nama sekolah SD</td>
+<td>Isi tahun</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+</section>
+
+<section id="contact">
+
+<div class="contact-card">
+<span class="eyebrow">04 — LET'S CONNECT</span>
+
+<h2>Stay lovely,<br><i>stay connected.</i></h2>
+
+<p>
+Find me on Instagram for little moments
+and everyday updates.
+</p>
+
+<a class="button button-white"
+href="https://www.instagram.com/nisaaxnznyyy_?gwpx=MWh1cjQ0djMwdGZtNA=="
+target="_blank" rel="noopener noreferrer">
+Visit my Instagram ↗
+</a>
+
+</div>
+</section>
+
+<footer>
+<a href="#home" class="logo">anisa<span>.</span></a>
+<p>Made with ♡ by Anisa Xanzany</p>
+<small>© 2026 All Rights Reserved</small>
+</footer>
+
+<audio id="music" src="heaven.mp3" loop></audio>
+
+<button class="music-player" id="musicButton">
+<span class="disc">♫</span>
+<span id="musicText">Play Heaven</span>
+</button>
+
+<script>
+const music = document.getElementById("music");
+const musicButton = document.getElementById("musicButton");
+const musicText = document.getElementById("musicText");
+
+musicButton.addEventListener("click", async () => {
+    if (music.paused) {
+        try {
+            await music.play();
+            musicButton.classList.add("playing");
+            musicText.textContent = "Pause Heaven";
+        } catch (error) {
+            musicText.textContent = "Add heaven.mp3";
+        }
+    } else {
+        music.pause();
+        musicButton.classList.remove("playing");
+        musicText.textContent = "Play Heaven";
+    }
+});
+
+const menuButton = document.querySelector(".menu-toggle");
+const navLinks = document.querySelector(".nav-links");
+
+menuButton.addEventListener("click", () => {
+    navLinks.classList.toggle("open");
+});
+
+navLinks.querySelectorAll("a").forEach(link => {
+    link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+    });
+});
+</script>
+
+</body>
+</html>
